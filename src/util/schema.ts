@@ -2,17 +2,17 @@ import { sql } from 'drizzle-orm';
 import { index } from 'drizzle-orm/sqlite-core';
 import { int, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 const NOW = sql.raw(`(unixepoch())`)
-export const players = sqliteTable(
-  'players',
+export const users = sqliteTable(
+  'users',
   {
     user_id: int().unique().notNull().primaryKey(),
     created_at: int({ mode: 'timestamp' }).notNull().default(NOW),
     username: text().notNull(),
   },
   () => [
-    index('idx_username').on(players.username),
-    index('idx_created_at').on(players.created_at),
-    index('idx_user_id').on(players.user_id),
+    index('idx_username').on(users.username),
+    index('idx_created_at').on(users.created_at),
+    index('idx_user_id').on(users.user_id),
   ],
 );
 
