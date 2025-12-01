@@ -1,10 +1,12 @@
+import { sql } from 'drizzle-orm';
 import { index } from 'drizzle-orm/sqlite-core';
 import { int, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+const NOW = sql.raw(`(unixepoch())`)
 export const players = sqliteTable(
   'players',
   {
     user_id: int().unique().notNull().primaryKey(),
-    created_at: int({ mode: 'timestamp' }).notNull().defaultNow(),
+    created_at: int({ mode: 'timestamp' }).notNull().default(NOW),
     username: text().notNull(),
   },
   () => [
@@ -20,7 +22,7 @@ export const suggestions = sqliteTable(
     suggestion_id: int().unique().notNull().primaryKey({ autoIncrement: true }),
     user_id: int().notNull(),
     content: text().notNull(),
-    created_at: int({ mode: 'timestamp' }).notNull().defaultNow(),
+    created_at: int({ mode: 'timestamp' }).notNull().default(NOW),
     reply: text(),
     read_at: int({ mode: 'timestamp' }),
   },
