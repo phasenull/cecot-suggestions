@@ -24,12 +24,17 @@ export const suggestions = sqliteTable(
     content: text().notNull(),
     created_at: int({ mode: 'timestamp' }).notNull().default(NOW),
     reply: text(),
-    read_at: int({ mode: 'timestamp' }),
+    replied_at: int({ mode: 'timestamp' }),
+    replied_by: int(),
   },
   () => [
     index('idx_suggestion_user_id').on(
       suggestions.user_id,
       suggestions.suggestion_id,
+    ),
+    index('idx_suggestion_user_id_replied_at').on(
+      suggestions.replied_at,
+      suggestions.created_at
     ),
     index('idx_suggestion_created_at').on(suggestions.created_at),
   ],

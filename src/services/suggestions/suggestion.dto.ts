@@ -11,4 +11,14 @@ export namespace SuggestionsDTO {
         @ApiProperty({description: "Suggestion content"})
         content: string;
     }
+
+    export class ReplyToSuggestion {
+        @IsString({message: "Reply must be a string"})
+        @ApiProperty({description: "Reply content"})
+        reply: string;
+
+        @IsInt()
+        @ApiProperty({description: "Replier's user ID"})
+        replied_by: number;
+    }
 }
